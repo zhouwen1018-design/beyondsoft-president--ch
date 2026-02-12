@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博彦科技 | 全球数字创新领导者</title>
+    
+    <!-- 引入资源 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0052CC;
+            --secondary: #6366F1;
+            --accent: #F43F5E;
+            --bg-light: #FFFFFF;
+        }
+
+        body { 
+            font-family: 'Inter', 'Noto Sans SC', sans-serif; 
+            background: var(--bg-light); 
+            color: #1F2937; 
+            scroll-behavior: smooth; 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .glass-nav {
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.85);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .industry-card, .tech-card, .csr-card {
+            background: white;
+            border: 1px solid #F3F4F6;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .industry-card:hover, .tech-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px -12px rgba(0, 82, 204, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .hero-title {
+            font-weight: 900;
+            line-height: 1.05;
+            letter-spacing: -0.04em;
+        }
+
+        .section-label {
+            letter-spacing: 0.2em;
+            font-weight: 800;
+            color: var(--primary);
+        }
+
+        .map-container {
+            background: #0B0E14;
+            border-radius: 3rem;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #E5E7EB; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- 导航栏 -->
+    <nav class="fixed top-0 w-full z-50 glass-nav px-8 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-3">
+            <div class="bg-blue-600 w-9 h-9 flex items-center justify-center rounded-lg shadow-lg">
+                <span class="text-white font-black text-xl">B</span>
+            </div>
+            <span class="text-2xl font-black tracking-tighter text-gray-900 uppercase">Beyondsoft</span>
+        </div>
+        
+        <div class="hidden lg:flex items-center gap-12">
+            <a href="#overview" class="text-[11px] font-bold uppercase tracking-widest text-gray-500 hover:text-blue-600 transition">概览</a>
+            <a href="#solutions" class="text-[11px] font-bold uppercase tracking-widest text-gray-500 hover:text-blue-600 transition">行业方案</a>
+            <a href="#tech" class="text-[11px] font-bold uppercase tracking-widest text-gray-500 hover:text-blue-600 transition">技术优势</a>
+            <a href="#global" class="text-[11px] font-bold uppercase tracking-widest text-gray-500 hover:text-blue-600 transition">全球布局</a>
+            <a href="#csr" class="text-[11px] font-bold uppercase tracking-widest text-gray-500 hover:text-blue-600 transition">社会责任</a>
+        </div>
+
+        <div class="flex items-center gap-6">
+            <div class="flex flex-col items-end">
+                <span class="text-[10px] font-black text-gray-400 uppercase tracking-tighter">深交所上市公司</span>
+                <span class="text-[12px] font-bold text-blue-600">002649</span>
+            </div>
+            <button class="bg-gray-900 text-white px-7 py-2.5 rounded-full text-[11px] font-black hover:bg-blue-600 transition shadow-lg">
+                联系我们
+            </button>
+        </div>
+    </nav>
+
+    <!-- 概览板块 -->
+    <section id="overview" class="pt-48 pb-24 px-8 max-w-[1600px] mx-auto">
+        <div class="max-w-4xl">
+            <span class="section-label text-xs uppercase mb-8 block text-blue-600">博彦科技 · 数字创新合作伙伴</span>
+            <h1 class="hero-title text-7xl xl:text-8xl text-gray-900 mb-10">
+                超越您的<br>
+                <span class="text-blue-600">期待</span>
+            </h1>
+            <p class="text-gray-500 text-xl font-medium leading-relaxed max-w-2xl mb-12">
+                博彦科技（Beyondsoft）是全球领先的咨询、行业解决方案及数字化技术服务提供商。通过30年的深厚积淀，我们赋能全球企业在快速变化的数字时代实现卓越转型。
+            </p>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 pt-12 border-t border-gray-100">
+                <div>
+                    <div class="text-4xl font-black text-gray-900">30+</div>
+                    <div class="text-[10px] font-bold text-gray-400 uppercase mt-2">深耕年份</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-black text-gray-900">80+</div>
+                    <div class="text-[10px] font-bold text-gray-400 uppercase mt-2">全球分支</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-black text-gray-900">30k+</div>
+                    <div class="text-[10px] font-bold text-gray-400 uppercase mt-2">专业人才</div>
+                </div>
+                <div>
+                    <div class="text-4xl font-black text-gray-900">2k+</div>
+                    <div class="text-[10px] font-bold text-gray-400 uppercase mt-2">技术专利</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 行业解决方案 -->
+    <section id="solutions" class="py-24 px-8 bg-gray-50">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="mb-16">
+                <span class="section-label text-xs uppercase mb-4 block">INDUSTRY SOLUTIONS</span>
+                <h2 class="text-5xl font-black text-gray-900 tracking-tight">行业解决方案</h2>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- 行业卡片 -->
+                <div class="industry-card p-10 rounded-[2.5rem]">
+                    <div class="w-14 h-14 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center mb-8 text-xl">
+                        <i class="fas fa-university"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 uppercase">BFSI (金融服务)</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium">通过全渠道银行、智能风控和合规技术解决方案，赋能金融机构加速核心系统转型。</p>
+                </div>
+                <div class="industry-card p-10 rounded-[2.5rem]">
+                    <div class="w-14 h-14 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mb-8 text-xl">
+                        <i class="fas fa-microchip"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 uppercase">High-Tech (高科技)</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium">为全球硬件领军企业提供端到端研发、嵌入式开发及云计算架构支持。</p>
+                </div>
+                <div class="industry-card p-10 rounded-[2.5rem]">
+                    <div class="w-14 h-14 bg-rose-50 text-rose-500 rounded-2xl flex items-center justify-center mb-8 text-xl">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 uppercase">Internet (互联网与数字)</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium">专注于电商与内容平台，提供AI整合、LLM落地及全生命周期数字化运营。</p>
+                </div>
+                <div class="industry-card p-10 rounded-[2.5rem]">
+                    <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mb-8 text-xl">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 uppercase">Energy (能源与可持续发展)</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium">助力实现碳中和，提供智能电网分析、数字化碳追踪和可再生能源优化技术。</p>
+                </div>
+                <div class="industry-card p-10 rounded-[2.5rem]">
+                    <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mb-8 text-xl">
+                        <i class="fas fa-seedling"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 uppercase">Agriculture (农业)</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium">利用物联网和大数据构建智慧农业，提供精准耕作与供应链优化方案。</p>
+                </div>
+                <div class="industry-card p-10 rounded-[2.5rem]">
+                    <div class="w-14 h-14 bg-slate-50 text-slate-600 rounded-2xl flex items-center justify-center mb-8 text-xl">
+                        <i class="fas fa-industry"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-4 uppercase">Manufacturing (制造业)</h3>
+                    <p class="text-gray-500 leading-relaxed font-medium">推动工业4.0，专注于数字化工厂、数字孪生及预测性维护技术。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 技术优势 -->
+    <section id="tech" class="py-24 px-8 bg-white">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="mb-16">
+                <span class="section-label text-xs uppercase mb-4 block">TECH STRENGTH</span>
+                <h2 class="text-5xl font-black text-gray-900 tracking-tight">技术优势</h2>
+            </div>
+            <div class="grid md:grid-cols-4 gap-6">
+                <div class="tech-card p-8 rounded-3xl">
+                    <h4 class="text-xl font-black mb-4 text-blue-600">AI & 自动化</h4>
+                    <p class="text-sm text-gray-500">集成生成式AI与机器学习，大幅提升企业运营效能与决策精度。</p>
+                </div>
+                <div class="tech-card p-8 rounded-3xl">
+                    <h4 class="text-xl font-black mb-4 text-blue-600">云原生架构</h4>
+                    <p class="text-sm text-gray-500">提供弹性、可扩展的云迁移与管理服务，确保系统的高可用性。</p>
+                </div>
+                <div class="tech-card p-8 rounded-3xl">
+                    <h4 class="text-xl font-black mb-4 text-blue-600">大数据分析</h4>
+                    <p class="text-sm text-gray-500">深挖数据资产价值，为业务预测与增长提供实时洞察支撑。</p>
+                </div>
+                <div class="tech-card p-8 rounded-3xl">
+                    <h4 class="text-xl font-black mb-4 text-blue-600">全方位测试</h4>
+                    <p class="text-sm text-gray-500">拥有30年历史的顶级测试服务，确保软件产品在全端环境下的极致体验。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 生态合作伙伴 -->
+    <section class="py-20 px-8 bg-gray-50 border-y border-gray-100">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-12 opacity-60">
+                <span class="text-xl font-black text-gray-400 uppercase tracking-widest">战略合作伙伴</span>
+                <div class="flex flex-wrap justify-center gap-16 items-center">
+                    <span class="text-2xl font-bold text-gray-400">Microsoft</span>
+                    <span class="text-2xl font-bold text-gray-400">AWS</span>
+                    <span class="text-2xl font-bold text-gray-400">Google Cloud</span>
+                    <span class="text-2xl font-bold text-gray-400">HUAWEI</span>
+                    <span class="text-2xl font-bold text-gray-400">SAP</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 全球布局 -->
+    <section id="global" class="py-24 px-8 bg-white">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="mb-16 text-center">
+                <span class="section-label text-xs uppercase mb-4 block">GLOBAL PRESENCE</span>
+                <h2 class="text-5xl font-black text-gray-900 tracking-tight">13个国家 · 80+办事处</h2>
+            </div>
+
+            <div class="map-container relative h-[700px]">
+                <div id="global-map" class="w-full h-full"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 企业社会责任 (CSR) -->
+    <section id="csr" class="py-24 px-8 bg-gray-50">
+        <div class="max-w-[1600px] mx-auto">
+            <div class="mb-16">
+                <span class="section-label text-xs uppercase mb-4 block">CORPORATE SOCIAL RESPONSIBILITY</span>
+                <h2 class="text-5xl font-black text-gray-900 tracking-tight">社会责任</h2>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="csr-card p-10 rounded-[2.5rem]">
+                    <div class="text-blue-600 mb-6 text-3xl"><i class="fas fa-hand-holding-heart"></i></div>
+                    <h3 class="text-2xl font-black mb-4">社会公益</h3>
+                    <p class="text-gray-500">积极参与教育扶持、精准脱贫、灾后重建等公益项目，致力于回馈社会。</p>
+                </div>
+                <div class="csr-card p-10 rounded-[2.5rem]">
+                    <div class="text-blue-600 mb-6 text-3xl"><i class="fas fa-users"></i></div>
+                    <h3 class="text-2xl font-black mb-4">以人为本</h3>
+                    <p class="text-gray-500">为全球员工提供多元化、平等的成长平台，关注员工身心健康与职业成就。</p>
+                </div>
+                <div class="csr-card p-10 rounded-[2.5rem]">
+                    <div class="text-blue-600 mb-6 text-3xl"><i class="fas fa-globe-asia"></i></div>
+                    <h3 class="text-2xl font-black mb-4">绿色发展</h3>
+                    <p class="text-gray-500">通过数字化方案协助客户节能减排，在公司内部推行低碳办公，共同维护生态可持续性。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-20 bg-gray-900 text-white px-8">
+        <div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-12">
+            <div class="flex items-center gap-3">
+                <div class="bg-blue-600 w-8 h-8 flex items-center justify-center rounded">
+                    <span class="text-white font-black">B</span>
+                </div>
+                <span class="text-xl font-black tracking-tighter uppercase">Beyondsoft</span>
+            </div>
+            <div class="text-xs font-medium text-gray-500 uppercase tracking-widest">
+                © 2026 博彦科技股份有限公司 (002649.SZ) · 版权所有
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 定义13个国家的坐标
+        const countries = [
+            { name: "中国", lat: 39.9, lon: 116.4, symbol: 'star' },
+            { name: "美国", lat: 37.1, lon: -95.7, symbol: 'circle' },
+            { name: "日本", lat: 35.7, lon: 139.7, symbol: 'circle' },
+            { name: "印度", lat: 20.6, lon: 78.9, symbol: 'circle' },
+            { name: "新加坡", lat: 1.35, lon: 103.8, symbol: 'circle' },
+            { name: "马来西亚", lat: 4.2, lon: 101.9, symbol: 'circle' },
+            { name: "越南", lat: 14.1, lon: 108.3, symbol: 'circle' },
+            { name: "泰国", lat: 15.8, lon: 100.9, symbol: 'circle' },
+            { name: "印度尼西亚", lat: -0.78, lon: 113.9, symbol: 'circle' },
+            { name: "菲律宾", lat: 12.8, lon: 121.7, symbol: 'circle' },
+            { name: "巴西", lat: -14.2, lon: -51.9, symbol: 'circle' },
+            { name: "加拿大", lat: 56.1, lon: -106.3, symbol: 'circle' },
+            { name: "西班牙", lat: 40.4, lon: -3.7, symbol: 'circle' }
+        ];
+
+        const mapData = [{
+            type: 'scattergeo',
+            lat: countries.map(c => c.lat),
+            lon: countries.map(c => c.lon),
+            text: countries.map(c => c.name),
+            mode: 'markers+text',
+            textposition: 'top center',
+            textfont: { family: 'Noto Sans SC, sans-serif', size: 11, color: '#FFFFFF' },
+            marker: {
+                size: 14,
+                color: '#0052CC',
+                line: { color: '#F43F5E', width: 2 },
+                opacity: 0.9,
+                symbol: countries.map(c => c.symbol)
+            }
+        }];
+
+        const mapLayout = {
+            geo: {
+                projection: { type: 'equirectangular' },
+                bgcolor: '#0B0E14',
+                showland: true,
+                landcolor: '#1A1D24',
+                subunitcolor: '#2D3748',
+                countrycolor: '#2D3748',
+                coastlinecolor: '#2D3748',
+                showocean: true,
+                oceancolor: '#0B0E14',
+                lataxis: { range: [-60, 80] }
+            },
+            margin: { t: 0, b: 0, l: 0, r: 0 },
+            paper_bgcolor: 'transparent'
+        };
+
+        Plotly.newPlot('global-map', mapData, mapLayout, { responsive: true, displayModeBar: false });
+    </script>
+</body>
+</html>
